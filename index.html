@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpendWise helps you record income and expenses and understand your balance.">
+  <title>SpendWise | Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">S</span><span>SpendWise</span></div>
+    <p>Take control of your money, one step at a time.</p>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL FINANCE SPACE</p>
+        <h1>Money overview</h1>
+        <p class="muted">Keep an eye on what comes in and what goes out.</p>
+      </div>
+      <span class="date-label" id="today-date"></span>
+    </section>
+
+    <section class="summary-grid" aria-label="Budget summary">
+      <article class="summary-card balance-card">
+        <p>Available balance</p>
+        <h2 id="balance-total">KSh 0.00</h2>
+        <span>Income minus expenses</span>
+      </article>
+      <article class="summary-card">
+        <p>Total income</p>
+        <h2 id="income-total">KSh 0.00</h2>
+        <span class="positive">Money received</span>
+      </article>
+      <article class="summary-card">
+        <p>Total expenses</p>
+        <h2 id="expense-total">KSh 0.00</h2>
+        <span class="negative">Money spent</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NEW RECORD</p><h2>Add a transaction</h2></div>
+        </div>
+        <div class="quick-budget">
+          <p>Want to try the JavaScript prompt exercise?</p>
+          <button type="button" id="budget-prompt-button" class="secondary-button">Run budget check</button>
+          <p id="budget-result" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+        <form id="transaction-form">
+          <label for="type">Transaction type</label>
+          <select id="type" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="e.g. Shopping or Salary" maxlength="60" required>
+
+          <label for="amount">Amount (KSh)</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Choose a category</option>
+            <option>Food</option><option>Transport</option><option>Rent</option>
+            <option>Bills</option><option>Salary</option><option>Business</option>
+            <option>Education</option><option>Other</option>
+          </select>
+
+          <label for="transaction-date">Date</label>
+          <input id="transaction-date" type="date" required>
+
+          <button type="submit" class="primary-button">Add transaction</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="panel transactions-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent transactions</h2></div>
+          <span class="count-badge" id="transaction-count">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Action</th></tr></thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+        </div>
+        <p id="empty-message" class="empty-message">No transactions yet. Add your first record using the form.</p>
+      </article>
+    </section>
+    <p class="footer-note">SpendWise · Simple budgeting starts with a clear record.</p>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
